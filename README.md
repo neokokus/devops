@@ -259,7 +259,8 @@ build_and_push:
     - buildah login -u $HARBOR_USER -p $HARBOR_PASSWORD --tls-verify=false registry.harbor.local
     
     - echo "Пушим образ..."
-    - buildah push --tls-verify=false $IMAGE_NAME:$CI_COMMIT_SHORT_SHA```
+    - buildah push --tls-verify=false $IMAGE_NAME:$CI_COMMIT_SHORT_SHA
+  ```
 3. Доказательства успешной работы (Скриншоты)
 3.1. Успешный запуск пайплайна в GitLab
 На скриншоте видно, что этап build_and_push завершился успешно (Job succeeded). В логах отображается процесс сборки слоев Buildah, успешный логин в Harbor и процесс пуша.
